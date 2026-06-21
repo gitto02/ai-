@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#f3f6ff">
+	<title>AAA 재무 코치</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="app-shell">
+		<section id="step1Screen" class="app-card screen-active screen-step1" aria-labelledby="appTitle">
+			<p class="brand">AAA</p>
+			<h1 id="appTitle">AAA (어시스트 에셋 AI)</h1>
+			<p class="subtitle">목표 자산 달성을 위한 AI 재무 코치</p>
+
+			<h2 class="step-title">1단계 · 사용자 입력</h2>
+
+			<form id="step1Form" class="input-grid" novalidate>
+				<label for="currentDate">현재 날짜</label>
+				<input id="currentDate" name="currentDate" type="date" required>
+
+				<label for="targetDate">목표 날짜</label>
+				<input id="targetDate" name="targetDate" type="date" required>
+
+				<label for="currentAssets">현재 자산 (원)</label>
+				<input id="currentAssets" name="currentAssets" type="number" min="0" placeholder="예: 5000000" required>
+
+				<label for="monthlyIncome">월급 (원)</label>
+				<input id="monthlyIncome" name="monthlyIncome" type="number" min="0" placeholder="예: 3200000" required>
+
+				<label for="salaryDay">월급 수령일</label>
+				<select id="salaryDay" name="salaryDay" required>
+					<option value="" disabled selected>월급 수령일 선택</option>
+					<option value="1">1일</option>
+					<option value="2">2일</option>
+					<option value="3">3일</option>
+					<option value="4">4일</option>
+					<option value="5">5일</option>
+					<option value="6">6일</option>
+					<option value="7">7일</option>
+					<option value="8">8일</option>
+					<option value="9">9일</option>
+					<option value="10">10일</option>
+					<option value="11">11일</option>
+					<option value="12">12일</option>
+					<option value="13">13일</option>
+					<option value="14">14일</option>
+					<option value="15">15일</option>
+					<option value="16">16일</option>
+					<option value="17">17일</option>
+					<option value="18">18일</option>
+					<option value="19">19일</option>
+					<option value="20">20일</option>
+					<option value="21">21일</option>
+					<option value="22">22일</option>
+					<option value="23">23일</option>
+					<option value="24">24일</option>
+					<option value="25">25일</option>
+					<option value="26">26일</option>
+					<option value="27">27일</option>
+					<option value="28">28일</option>
+					<option value="29">29일</option>
+					<option value="30">30일</option>
+					<option value="31">31일</option>
+				</select>
+
+				<label for="targetAssets">목표 자산 (원)</label>
+				<input id="targetAssets" name="targetAssets" type="number" min="0" placeholder="예: 20000000" required>
+
+				<button type="submit" class="primary-btn">AI 계획 생성</button>
+			</form>
+
+			<p id="formMessage" class="form-message" aria-live="polite"></p>
+		</section>
+
+		<section id="loadingScreen" class="app-card hidden screen-loading" aria-live="polite">
+			<p class="brand">AAA</p>
+			<h2>분석 준비 중</h2>
+			<p class="subtitle">AI가 재무 계획을 분석하고 있습니다...</p>
+			<div class="loading-wrap">
+				<div class="loading-spinner" aria-hidden="true"></div>
+			</div>
+		</section>
+
+		<section id="step2Screen" class="app-card hidden screen-step2" aria-labelledby="analysisTitle">
+			<p class="brand">AAA</p>
+			<h2 id="analysisTitle" class="analysis-title">AI 재무 분석 결과</h2>
+			<p class="analysis-subtitle">핵심 지표와 AI 진단으로 현재 재무 상태를 한눈에 확인하세요.</p>
+
+			<div class="dashboard-card dashboard-card-primary">
+				<h3>자산 성장 대시보드</h3>
+				<div class="kpi-grid" id="analysisSummary"></div>
+			</div>
+
+			<div class="dashboard-card diagnosis-card dashboard-card-primary">
+				<h3>AI 재무 진단</h3>
+				<div id="diagnosisContent" class="diagnosis-content">AI 재무 진단을 준비하고 있습니다.</div>
+			</div>
+
+			<div class="dashboard-card dashboard-card-secondary" id="trendCard">
+				<h3>목표 경로 비교</h3>
+				<p id="trajectoryStatus" class="trajectory-text">목표 경로 대비 상태를 계산하고 있습니다.</p>
+			</div>
+
+			<div class="dashboard-card dashboard-card-secondary">
+				<h3>거래 등록</h3>
+				<form id="transactionForm" class="input-grid" novalidate>
+					<label for="transactionLabel">거래 내역</label>
+					<input id="transactionLabel" type="text" placeholder="예: 스타벅스 또는 주식 수익" required>
+
+					<label for="transactionAmount">금액 (원)</label>
+					<input id="transactionAmount" type="number" min="1" placeholder="예: 25000" required>
+
+					<div class="segment-toggle" role="tablist" aria-label="거래 유형 선택">
+						<button id="typeExpenseBtn" type="button" class="segment-btn expense active" aria-selected="true">지출</button>
+						<button id="typeIncomeBtn" type="button" class="segment-btn income" aria-selected="false">수입</button>
+					</div>
+
+					<button id="registerTransactionBtn" type="submit" class="primary-btn transaction-submit">거래 등록</button>
+				</form>
+				<p id="transactionMessage" class="form-message" aria-live="polite"></p>
+			</div>
+
+			<div class="dashboard-card dashboard-card-secondary">
+				<h3>거래 내역</h3>
+				<div id="transactionHistoryList" class="history-list">
+					<p class="history-empty">아직 등록된 거래가 없습니다.</p>
+				</div>
+			</div>
+
+			<div class="consulting-card" id="consultingCard">
+				<h3>AI 재무 코칭</h3>
+				<p id="consultingText">AI 분석 결과를 준비하고 있습니다.</p>
+			</div>
+
+		</section>
+	</main>
+
+	<script src="script.js"></script>
+</body>
+</html>
